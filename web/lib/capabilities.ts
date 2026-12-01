@@ -25,7 +25,7 @@ export const solutionsCards: Capability[] = [
     tagList: ["AWS", "Compute", "Storage", "CDN"],
     description:
       "Cloud services that provide compute power, content delivery and database storage to help businesses scale and grow.",
-    href: "/services/technology/cloud-solutions",
+    href: "/solutions/cloud-solutions",
   },
   {
     num: "07",
@@ -35,7 +35,7 @@ export const solutionsCards: Capability[] = [
     tagList: ["Domains", "SSL", "Backups", "24/7 Uptime"],
     description:
       "Reliable, high-performance web hosting with domain management, SSL security and round-the-clock uptime for your business site.",
-    href: "/services/technology/web-hosting",
+    href: "/solutions/web-hosting",
   },
   {
     num: "08",
@@ -45,7 +45,7 @@ export const solutionsCards: Capability[] = [
     tagList: ["Domain Mail", "Security", "Sync", "Support"],
     description:
       "Professional e-mail on your own domain, with secure delivery, sync across devices and the support to keep your brand image consistent.",
-    href: "/services/technology/email-hosting",
+    href: "/solutions/email-hosting",
   },
   {
     num: "09",
@@ -55,7 +55,7 @@ export const solutionsCards: Capability[] = [
     tagList: ["Office", "Teams", "Outlook", "OneDrive"],
     description:
       "Genuine Microsoft 365 licensing with setup and support, giving your team Office, Teams and Outlook ready to work.",
-    href: "/services/technology/microsoft-365",
+    href: "/solutions/microsoft-365",
   },
   {
     num: "10",
@@ -65,7 +65,7 @@ export const solutionsCards: Capability[] = [
     tagList: ["Gmail", "Drive", "Docs", "Meet"],
     description:
       "Google Workspace licensing and setup for Gmail, Drive, Docs and Meet, so your team works together from anywhere.",
-    href: "/services/technology/google-workspace",
+    href: "/solutions/google-workspace-license",
   },
 ];
 

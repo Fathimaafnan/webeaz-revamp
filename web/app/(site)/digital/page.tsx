@@ -70,7 +70,7 @@ export default function DigitalPage() {
           className="pointer-events-none absolute inset-0"
           style={{
             backgroundImage:
-              "url('/assets/hero/webeaz-hero-bg-warm-2026.png')",
+              "url('/assets/hero/webeaz-hero-bg-blue-peach-2026-v3.png')",
             backgroundSize: "cover",
             backgroundPosition: "center",
             backgroundRepeat: "no-repeat",

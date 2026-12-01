@@ -13,7 +13,7 @@ export default function HeroBackground() {
       aria-hidden="true"
       style={{
         zIndex: 0,
-        backgroundImage: "url('/assets/hero/webeaz-hero-bg-warm-2026.png')",
+        backgroundImage: "url('/assets/hero/webeaz-hero-bg-blue-peach-2026-v3.png')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",

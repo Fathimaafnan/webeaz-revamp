@@ -22,9 +22,23 @@ import {
 const links = [
   { label: "About", href: "/about" },
   { label: "Industries", href: "/industries" },
-  { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
   { label: "Blog", href: "/blog" },
+];
+
+/** Web dropdown — links to web design related pages. */
+const webItems: DropdownItem[] = [
+  { label: "Web Design", href: "/web-design" },
+  { label: "E-Commerce App", href: "/e-commerce" },
+  { label: "UI/UX Design", href: "/ui-ux" },
+];
+
+/** Mobility dropdown — mobile app and web app development pages. */
+const mobilityItems: DropdownItem[] = [
+  { label: "Android App", href: "/android-app-development" },
+  { label: "iOS App", href: "/ios-app-development" },
+  { label: "Web App", href: "/web-app" },
+  { label: "Cross-Platform Development", href: "/cross-platform-development" },
 ];
 
 /** About dropdown — items point to the existing WebEaz pages/sections. */
@@ -34,6 +48,15 @@ const aboutItems: DropdownItem[] = [
   { label: "Our Works", href: "/clients" },
   { label: "Our Team", href: "/our-teams" },
   { label: "Testimonials", href: "/#testimonials" },
+];
+
+/** Solutions dropdown — items point to the /solutions/ routes. */
+const solutionsItems: DropdownItem[] = [
+  { label: "Cloud Solutions", href: "/solutions/cloud-solutions" },
+  { label: "Web Hosting", href: "/solutions/web-hosting" },
+  { label: "E-mail Hosting", href: "/solutions/email-hosting" },
+  { label: "Microsoft 365 License", href: "/solutions/microsoft-365" },
+  { label: "Google Workspace License", href: "/solutions/google-workspace-license" },
 ];
 
 type DropdownItem = {
@@ -265,6 +288,14 @@ export default function Navbar({
     [pathname],
   );
   const mobileMenuButton = useRef<HTMLButtonElement>(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -397,11 +428,11 @@ export default function Navbar({
   return (
     <header
       className={`top-3 z-50 px-3 transition-all duration-300 sm:px-4 lg:px-6 ${
-        isHome ? "fixed inset-x-0" : "sticky inset-x-0"
-      }`}
+        scrolled ? "bg-white" : ""
+      } ${isHome ? "fixed inset-x-0" : "sticky inset-x-0"}`}
     >
       <nav
-        className={`navbar-glass mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-full px-4 transition-all duration-300 sm:px-5 ${
+        className={`navbar-glass ${scrolled ? "navbar-glass-solid" : ""} mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-full px-4 transition-all duration-300 sm:px-5 ${
           "h-16"
         }`}
         aria-label="Main navigation"
@@ -428,6 +459,24 @@ export default function Navbar({
               label="About"
               items={aboutItems}
               active={isActive("/about")}
+              onNavigate={revealThenGo}
+            />
+            <NavigationDropdown
+              label="Mobility"
+              items={mobilityItems}
+              active={isActive("/android-app-development")}
+              onNavigate={revealThenGo}
+            />
+            <NavigationDropdown
+              label="Web"
+              items={webItems}
+              active={isActive("/web-design")}
+              onNavigate={revealThenGo}
+            />
+            <NavigationDropdown
+              label="Solutions"
+              items={solutionsItems}
+              active={isActive("/cloud-solutions")}
               onNavigate={revealThenGo}
             />
             <NavigationDropdown
@@ -522,6 +571,20 @@ export default function Navbar({
             label="About"
             items={aboutItems}
             active={isActive("/about")}
+            mobile
+            onNavigate={mobileRevealThenGo}
+          />
+          <NavigationDropdown
+            label="Mobility"
+            items={mobilityItems}
+            active={isActive("/android-app-development")}
+            mobile
+            onNavigate={mobileRevealThenGo}
+          />
+          <NavigationDropdown
+            label="Solutions"
+            items={solutionsItems}
+            active={isActive("/cloud-solutions")}
             mobile
             onNavigate={mobileRevealThenGo}
           />

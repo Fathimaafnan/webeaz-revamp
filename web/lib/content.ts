@@ -552,9 +552,21 @@ export async function getCapabilityCards(): Promise<CapabilityData[]> {
       orderBy: [{ order: "asc" }, { id: "asc" }],
     });
     if (rows.length > 0) {
+      // Force correct /solutions/ URLs for the five Solution cards
+      const solutionUrlMap: Record<string, string> = {
+        "cloud-solutions": "/solutions/cloud-solutions",
+        "web-hosting": "/solutions/web-hosting",
+        "email-hosting": "/solutions/email-hosting",
+        "e-mail-hosting": "/solutions/email-hosting",
+        "microsoft-365": "/solutions/microsoft-365",
+        "google-workspace-license": "/solutions/google-workspace-license",
+        "google-workspace": "/solutions/google-workspace-license",
+      };
       return rows.map((r) => ({
         group: r.group, num: r.num, slug: r.slug, title: r.title, tag: r.tag,
-        tags: r.tags, description: r.description, href: r.href, order: r.order,
+        tags: r.tags, description: r.description,
+        href: solutionUrlMap[r.slug] ?? r.href,
+        order: r.order,
       }));
     }
   } catch { /* fall through */ }

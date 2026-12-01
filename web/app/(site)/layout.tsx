@@ -35,10 +35,16 @@ export default async function PublicSiteLayout({
   // The Services dropdown lists the four service categories only. Each
   // one links straight to its own category page — the individual
   // services underneath are not listed here.
-  const serviceItems = categories.map((category) => ({
-    label: category.name,
-    href: `/services/${category.slug}`,
-  }));
+  const serviceItems = [
+    ...categories.map((category) => ({
+      // Display label override only — the href/route is unchanged.
+      label: category.slug === "digital-growth" ? "Digital Marketing" : category.name,
+      href: `/services/${category.slug}`,
+    })),
+    { label: "SEO", href: "/search-engine-optimization" },
+    { label: "Online Reputation Management", href: "/online-reputation-management" },
+    { label: "SMM", href: "/social-media-promotion" },
+  ];
 
   return (
     <>

@@ -27,23 +27,10 @@ export default function Hero({ content }: { content: HomeContent }) {
 
   return (
     <section
-      className="hero-base relative flex min-h-[100svh] items-center overflow-hidden"
+      className="hero-base relative flex min-h-[100svh] items-center overflow-hidden bg-white"
       aria-label="WebEaz introduction"
+      style={{ backgroundColor: "#FFFFFF" }}
     >
-      {/* The inserted warm peach–ivory gradient, covering the whole hero
-          section. Text, illustration and every other layer stay as-is. */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0"
-        style={{
-          backgroundImage:
-            "url('/assets/hero/webeaz-hero-bg-warm-2026.png')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-        }}
-      />
-
       <noscript>
         <style
           dangerouslySetInnerHTML={{
@@ -106,13 +93,13 @@ export default function Hero({ content }: { content: HomeContent }) {
             }`}
             style={{ transitionDelay: "180ms" }}
           >
-            <div className="relative mx-auto aspect-[1200/896] w-[82vw] max-w-[560px] md:mx-0 md:w-full md:max-w-[620px]">
+            <div className="relative mx-auto aspect-[1410/752] w-[98vw] max-w-[1000px] md:-mx-8 md:w-[calc(100%+4rem)] md:max-w-[1100px] lg:-mx-32 lg:w-[calc(100%+16rem)] lg:max-w-[1400px]">
               <Image
-                src="/assets/hero/webeaz-hero-duo-2026.png"
+                src="/assets/hero/webeaz-hero-team-2026-v2.png"
                 alt="WebEaz team collaborating with digital tools"
                 fill
                 priority
-                sizes="(min-width: 768px) 620px, 82vw"
+                sizes="(min-width: 1024px) 1400px, (min-width: 768px) 1100px, 98vw"
                 className="object-contain object-center drop-shadow-[0_24px_50px_rgba(6,40,63,0.18)]"
               />
             </div>
