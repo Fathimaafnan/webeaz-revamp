@@ -55,7 +55,7 @@ export default function Hero({ content }: { content: HomeContent }) {
                 part === "." ? (
                   <span
                     key={index}
-                    style={{ color: "var(--color-brand-orange)" }}
+                    style={{ color: "#000000" }}
                   >
                     .
                   </span>
@@ -67,7 +67,7 @@ export default function Hero({ content }: { content: HomeContent }) {
           </div>
 
           <div {...entrance(180)}>
-            <p className="mx-auto mt-5 max-w-xl text-lead text-brand-blue-deep sm:mt-6 md:mx-0">
+            <p className="mx-auto mt-5 max-w-xl text-lead text-black sm:mt-6 md:mx-0">
               {content.heroDescription}
             </p>
           </div>
