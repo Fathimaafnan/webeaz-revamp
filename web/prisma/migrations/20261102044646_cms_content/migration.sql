@@ -5,7 +5,7 @@ CREATE TYPE "ContentStatus" AS ENUM ('DRAFT', 'PUBLISHED', 'ARCHIVED');
 CREATE TABLE "HomepageContent" (
     "id" SERIAL NOT NULL,
     "heroEyebrow" TEXT NOT NULL DEFAULT 'Technology • Growth • Automation • AI',
-    "heroTitle" TEXT NOT NULL DEFAULT 'Build. Transform. Automate. Grow.',
+    "heroTitle" TEXT NOT NULL DEFAULT 'Digital Marketing Agency, Software Development & Business Solutions In Calicut',
     "heroDescription" TEXT NOT NULL DEFAULT 'Technology and digital solutions that help businesses build, transform, automate and grow.',
     "heroPrimaryLabel" TEXT NOT NULL DEFAULT 'Let''s Talk',
     "heroPrimaryHref" TEXT NOT NULL DEFAULT '/contact',
