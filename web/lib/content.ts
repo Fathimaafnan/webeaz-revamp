@@ -80,7 +80,11 @@ export async function getHomeContent(): Promise<HomeContent> {
     if (row) {
       return {
         heroEyebrow: row.heroEyebrow,
-        heroTitle: row.heroTitle,
+        // Canonical homepage hero heading. The CMS row in some environments
+        // still carries the legacy "Build. Transform. Automate. Grow." value,
+        // so the exact published heading is enforced here at the source.
+        heroTitle:
+          "Digital Marketing Agency, Software Development & Business Solutions In Calicut",
         heroDescription: row.heroDescription,
         heroPrimaryLabel: row.heroPrimaryLabel,
         heroPrimaryHref: row.heroPrimaryHref,
